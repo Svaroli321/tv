@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+  }
+
+  /* HEADER PRINCIPAL */
+  .header {
+   background: linear-gradient(181deg, rgb(236, 63, 20), rgb(243, 108, 66) 87%);
+    color: white;
+    /* display: flex; */
+    /* align-items: center; */
+    /* justify-content: flex-start; */
+    padding: 0px 0px;
+    height: 20vh;
+    flex-wrap: nowrap;
+  }
+
+  /* LOGO SHOPEE */
+  .logo {
+    display: flex;
+    align-items: center;
+    margin-right: 12px;
+    white-space: nowrap;
+  }
+  
+
+  .logo img {
+    
+    width: 40%;
+    height: 6vh;
+    margin-right: 9px;
+  }
+
+  .logo span {
+    font-size: 20px;
+    /* font-weight: bold; */
+  }
+
+  /* BLOCO DE CUPONS */
+  .coupon-box {
+    border: 1px solid #fff;
+    border-radius: 2px;
+    padding: 1px 0px;
+    background-color: transparent;
+    /* display: flex; */
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    margin: 1%;
+  }
+
+  .coupon-box small {
+    font-size: 11px;
+    color: #fff;
+    margin-right: 8px;
+  }
+
+  .coupon-box .highlight {
+    color: #00d5ff;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-right: 3px;
+  }
+
+  .coupon-box b {
+    font-size: 11px;
+    color: #fff;
+  }
+
+  /* RESPONSIVIDADE */
+  @media (max-width: 480px) {
+    .header {
+      flex-direction: column;
+      align-items: flex-start;
+      /* height: auto; */
+      height: 10vh;
+    }
+    .coupon-box {
+      margin-top: 6px;
+      width: 70%;
+      height: 7.0vh;
+      text-align: center;
+      white-space: normal;
+    }
+  }
+
+
+
+   /* estilo do carrosel */
+    .carousel {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    /* margin: 20px auto; */
+    overflow: hidden;
+    /* border-radius: 10px; */
+  }
+
+  .carousel-slide {
+    display: flex;
+    transition: transform 0.6s ease;
+  }
+
+  .carousel-item {
+    min-width: 100%;
+    position: relative;
+  }
+
+  .carousel-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* TEXTO SOBREPOSTO */
+  .carousel-text {
+    position: absolute;
+    top: 15%;
+    right: 10%;
+    text-align: right;
+    color: #ff9800;
+  }
+
+  .carousel-text h2 {
+    font-size: 2rem;
+    margin: 0;
+  }
+
+  .carousel-text p {
+    font-size: 1rem;
+    color: #fff;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+  }
+
+  /* BOTÕES DE NAVEGAÇÃO */
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.4);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+  .carousel-btn:hover {
+    background-color: rgba(0,0,0,0.6);
+  }
+
+  .prev { left: 10px; }
+  .next { right: 10px; }
+
+  /* RESPONSIVO */
+  @media (max-width: 600px) {
+    .carousel-text h2 {
+      font-size: 1.4rem;
+    }
+    .carousel-text p {
+      font-size: 0.9rem;
+    }
+  }
+
+
+
+   /* descrição e valor */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.oferta-box {
+  background-color: #f55225;
+  color: #fff;
+  padding: 12px;
+  /* border-radius: 6px; */
+  /* display: flex; */
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+}
+
+.preco-area {
+  flex: 1;
+}
+
+.preco-antigo {
+  color: #ffd4d4;
+  font-size: 13px;
+  text-decoration: line-through;
+  display: flex;
+  align-items: center;
+ 
+}
+
+.desconto {
+  background-color: #ffcc00;
+  color: #000;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 2px 5px;
+  border-radius: 2px;
+  margin-left: 5px;
+}
+
+.preco-novo {
+  font-size: 26px;
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.parcelamento {
+  font-size: 14px;
+}
+
+.info-area {
+  text-align: right;
+}
+
+.oferta-relampago span {
+  background-color: #ffcc00;
+  color: #000;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-size: 12px;
+}
+
+.vendidos {
+  font-size: 13px;
+  margin-top: 4px;
+  color: #fff;
+}
+
+.contador-area {
+  margin-top: 6px;
+}
+
+.contador-area p {
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+.tempo {
+  /* display: flex; */
+  /* justify-content: flex-end; */
+  align-items: center;
+}
+
+.tempo span {
+  background-color: #f55225;
+  border: 1px solid #fff;
+  color: #fff;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  margin: 0 1px;
+  min-width: 28px;
+  text-align: center;
+}
+
+.dois-pontos {
+  background: none;
+  padding: 0;
+  font-weight: bold;
+}
+
+/* Responsivo para celular */
+@media (max-width: 480px) {
+  .oferta-box {
+    /* flex-direction: column; */
+    /* align-items: flex-start; */
+    gap: 10px;
+  }
+
+  .info-area {
+    /* text-align: left; */
+    width: 100%;
+    margin-top: -18%;
+  }
+
+  .tempo {
+    justify-content: flex-start;
+  }
+}
+.promoção{
+    width: 60%;
+}
+.tempo span.termina{
+    background-color: #f55225;
+    border: none;
+}
+
+ /* nome do produto */
+ * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.produto-box {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  padding: 10px;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+}
+
+.titulo-produto {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge {
+  background-color: #ff4d00;
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+.titulo-produto p {
+  font-size: 20px;
+  color: #000;
+  line-height: 1.3;
+}
+
+.avaliacao-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.estrelas {
+  color: #f6c400;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.nota {
+  color: #333;
+  font-size: 13px;
+  margin-left: 4px;
+}
+
+.vendidos1 {
+  color: #777;
+  font-size: 13px;
+  margin-left: 8px;
+}
+
+.icones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  color: #555;
+}
+
+.icones .icone:last-child {
+  color: #25D366; /* Cor do WhatsApp */
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .avaliacao-area {
+    flex-direction: row;
+    gap: 6px;
+  }
+}
+.qualificação{
+    width: 105%;
+}
+
+
+
+
+  /* fretes */
+  /* * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+} */
+
+.frete-box {
+  background-color: #f7f7f7;
+  padding: 10px 15px;
+  border-radius: 5px;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  height: 7vh;
+  text-align: center;
+}
+
+.frete-conteudo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.frete-icone {
+  font-size: 28px;
+  color: #00a6a6; /* azul esverdeado igual Shopee */
+}
+
+.frete-conteudo p {
+  font-size: 14px;
+  color: #222;
+}
+
+.gratis {
+  color: #f55625; /* laranja Shopee */
+  font-weight: bold;
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+  .frete-box {
+    padding: 29px 12px;
+  }
+
+  .frete-icone {
+    font-size: 16px;
+  }
+
+  .frete-conteudo p {
+    font-size: 20px;
+  }
+}
+.caminhao{
+    width: 10%;
+}
+
+
+/* descrição de seguidor e marca da loja */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.loja-box {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 12px;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+}
+
+.loja-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.logo-loja img {
+  width: 100px;
+  height: 100px;
+  border-radius: 10px;
+  /* background: linear-gradient(135deg, #ff5a00, #ff7a00); */
+  padding: 6px;
+}
+
+.detalhes-loja h3 {
+  font-size: 15px;
+  color: #000;
+}
+
+.detalhes-loja p {
+  font-size: 13px;
+  color: #777;
+}
+
+/* Métricas */
+.metricas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.metrica {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.icone {
+  font-size: 16px;
+  color: #ff5a00;
+}
+
+.valor {
+  font-size: 14px;
+  font-weight: bold;
+  color: #000;
+}
+
+.sub {
+  color: #777;
+  font-size: 12px;
+}
+
+.titulo {
+  font-size: 12px;
+  color: #777;
+}
+
+.divisoria {
+  width: 1px;
+  height: 25px;
+  background: #ddd;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .metricas {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+
+  .divisoria {
+    display: none;
+  }
+}
+.descriçãoloja{
+    width: 100%;
+}
+
+  /* descrição do produto */
+    .product-section {
+    font-family: "Poppins", Arial, sans-serif;
+    color: #222;
+    line-height: 1.6;
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+     border: 1px solid #ddd;
+  }
+
+  .product-section h2 {
+    text-align: center;
+    font-size: 1.6em;
+    margin-bottom: 15px;
+    color: #d32f2f;
+  }
+
+  .product-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+  }
+
+  .product-section li {
+    margin: 8px 0;
+    padding-left: 25px;
+    position: relative;
+  }
+
+  .product-section li::before {
+    content: "•";
+    color: #d32f2f;
+    position: absolute;
+    left: 5px;
+  }
+
+  /* ======= SEÇÃO DE GARANTIA ======= */
+  .garantia {
+    border-top: 3px solid #d32f2f;
+    padding-top: 20px;
+  }
+
+  .garantia h2 {
+    color: #222;
+  }
+
+  .garantia strong {
+    color: #000;
+  }
+
+  .garantia p {
+    margin: 10px 0;
+  }
+
+  .garantia span {
+    color: #d32f2f;
+    font-weight: bold;
+  }
+
+  /* ======= SEÇÃO DE DESCRIÇÃO ======= */
+  .descricao h2 {
+    color: #d32f2f;
+    font-size: 1.4em;
+    text-align: left;
+  }
+
+  .descricao p {
+    margin-bottom: 12px;
+  }
+
+  .descricao ul li {
+    padding-left: 22px;
+  }
+
+  .descricao strong {
+    color: #000;
+  }
+
+  /* ======= ÍCONES E DETALHES ======= */
+  .icon {
+    font-size: 1.2em;
+    margin-right: 5px;
+  }
+
+  @media (max-width: 600px) {
+    .product-section {
+      padding: 15px;
+    }
+  }
+
+  /* Avaliação */
+  .avaliação{
+    width: 100%;
+  }
+
+
+  /* comentarios */
+   .reviews-container {
+    font-family: "Poppins", sans-serif;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  .review {
+    /* border: 1px solid #ddd; */
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    /* background: #fff; */
+    /* box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05); */
+  }
+
+  .review-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .review-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50px;
+    /* background: #ccc; */
+    margin-right: 10px;
+  }
+
+  .review-name {
+    font-weight: 600;
+    color: #222;
+  }
+
+  .review-stars {
+    color: #fbc02d;
+    margin: 5px 0;
+    margin-top: 5%;
+    font-size: 1.2em;
+  }
+
+  .review-text {
+    font-size: 0.95em;
+    color: #333;
+    margin-bottom: 10px;
+    margin-top:5%;
+  }
+
+  .review img {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+
+  }
+
+  .review-date {
+    font-size: 0.8em;
+    color: #999;
+    margin-top: 5px;
+  }
+
+  .imagemdocumentario{
+    border-radius: 52px;
+   
+  }
+
+
+
+  /* links */
+   :root{
+    --text: #222;
+    --muted: #6b6b6b;
+    --title-size: 12px;
+    --line-height: 1.5;
+    --gap: 28px;
+    --max-width: 760px;
+  }
+
+  .site-footer-links{
+    padding: 30px 16px;
+    background: #e0e0e0;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  .links-grid{
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap);
+  }
+
+  /* em telas maiores vira duas colunas lado a lado */
+  @media (min-width: 700px){
+    .links-grid{
+      grid-template-columns: repeat(2, 1fr);
+      gap: 48px;
+    }
+  }
+
+  .links-column{
+    /* mantém alinhamento parecido com a imagem (tudo à esquerda) */
+  }
+
+  .links-title{
+    margin: 0 0 12px 0;
+    font-size: var(--title-size);
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  .links-list{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .links-list li{
+    margin: 8px 0;
+  }
+
+  .links-list a{
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: var(--line-height);
+    transition: color .16s ease;
+  }
+
+  .links-list a:hover,
+  .links-list a:focus{
+    color: var(--text);
+    outline: none;
+  }
+
+  /* opcional: reduz o contraste muito forte em telas pequenas */
+  @media (max-width: 420px){
+    :root{ --title-size: 11px; }
+    .site-footer-links{ padding: 22px 12px; }
+  }
+
+
+
+  /* pagamentos */
+   .payment-methods {
+    background-color: #f9f9f9;
+    padding: 20px 16px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .payment-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #222;
+    margin-bottom: 12px;
+  }
+
+  .payment-icons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .payment-icons img {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+  }
+
+  .payment-icons img:hover {
+    transform: scale(1.05);
+  }
+
+  @media (max-width: 480px) {
+    .payment-icons {
+      justify-content: flex-start;
+      gap: 8px;
+    }
+    .payment-icons img {
+      height: 28px;
+    }
+  }
+
+
+
+  /* roda pé */
+  .footer {
+  background-color: #f9f9f9; /* tom de fundo claro */
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: #555;
+  padding: 20px 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer p {
+  margin: 5px 0;
+}
+
+.footer .regions {
+  color: #777;
+  font-size: 13px;
+}
+
+.footer .countries {
+  color: #777;
+  font-size: 13px;
+}
+
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">
+      <img src="./images/Logo Shopee White-d247f0f6.webp" alt="Shopee logo" class="logo_shop">
+      <!-- <span>Shopee</span> -->
+
+      <div class="coupon-box">
+      <small>1500 CUPONS DISPONÍVEIS</small>
+      <span class="highlight">DAY WEEK!</span>
+      <b>| 50% OFF</b>
+    </div>
+  </div>
+
+  <!-- carrosel  -->
+   <div class="carousel">
+    <div class="carousel-slide" id="slide">
+      <div class="carousel-item">
+        <img src="Captura de tela 2025-11-04 191220.png" alt="Yoga 1">
+       
+      </div>
+      <div class="carousel-item">
+        <img src="Captura de tela 2025-11-04 191309.png" alt="Yoga 2">
+       
+      </div>
+      <div class="carousel-item">
+        <img src="Captura de tela 2025-11-04 191400.png" alt="Yoga 3">
+       
+      </div>
+    </div>
+
+    <button class="carousel-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+    <button class="carousel-btn next" onclick="moveSlide(1)">&#10095;</button>
+  </div>
+
+  <!-- descrição e valor -->
+<div class="oferta-box">
+  <div class="preco-area">
+    <p class="preco-antigo">R$ 999,90 <span class="desconto">-90%</span></p>
+    <h2 class="preco-novo">R$99,90</h2>
+    <p class="parcelamento">Em até <strong>3x R$29,97</strong></p>
+  </div>
+
+  <div class="info-area">
+    <div class="oferta-relampago">
+        <img src="./images/promo-relampago.png" alt="promoção" class="promoção">
+      <!-- <span>⚡ OFERTAS RELÂMPAGO</span> -->
+    </div>
+    <p class="vendidos">2.799 Vendidos</p>
+
+    <div class="contador-area">
+      <!-- <p>TERMINA EM:</p> -->
+      <div class="tempo">
+        <span class="termina">TERMINA EM:</span>
+        <span id="horas">01</span>
+        <!-- <span class="dois-pontos">:</span> -->
+        <span id="minutos">59</span>
+        <!-- <span class="dois-pontos">:</span> -->
+        <span id="segundos">00</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- nome do produto  -->
+ <div class="produto-box">
+  <div class="titulo-produto">
+    <span class="badge">Indicado</span>
+    <p>TV com suporte bateria 4 + 64/6 + 128 televisão 4k smart tv</p>
+  </div>
+
+  <div class="avaliacao-area">
+    <img src="./images/Rev-1024x61.png" alt="qualificação" class="qualificação">
+</div>
+
+<!-- feretes -->
+ <div class="frete-box">
+  <div class="frete-conteudo">
+    <img src="./images/truck.png" alt="caminhao" class="caminhao">
+    <p>Frete: <span class="gratis">Grátis</span></p>
+  </div>
+</div>
+
+<!-- descrição de seguidor marcar da lojo -->
+ <div class="loja-box">
+  <div class="loja-info">
+    <div class="logo-loja">
+      <img src="./images/logolar-100x100.png" alt="Logo Shopee">
+    </div>
+    <div class="detalhes-loja">
+      <h3>Shopee Brasil</h3>
+      <p>Guarujá, São Paulo</p>
+    </div>
+  </div>
+  <img src="./images/aval-vend-1024x100.png" alt="descriçãoloja" class="descriçãoloja">
+  </div>
+</div>
+
+<!-- descrição do produto -->
+ <div class="product-section garantia">
+  <ul>
+    <li><strong>Pagamento:</strong> em até <span>3x sem juros</span> no cartão</li>
+    <li><strong>Frete Grátis</strong> com rastreio atualizado</li>
+    <li><strong style="color: #d32f2f;">Garantia de 30 dias com Suporte Premium.</strong></li>
+  </ul>
+
+  <h2>NOSSA GARANTIA</h2>
+
+  <p>📦 <strong>Envio seguro:</strong> Cada pedido inclui detalhes de rastreamento em tempo real e cobertura de seguro no caso improvável de um pacote ser perdido ou roubado em trânsito.</p>
+
+  <p>💰 <strong>Garantia de devolução do dinheiro:</strong> Se seus itens chegarem danificados ou apresentarem defeito dentro de 30 dias após o uso normal, teremos o prazer de emitir uma substituição ou reembolso completo.</p>
+</div>
+
+<div class="product-section descricao">
+  <h2>Flexibilidade do formato – rotacionar, girar, inclinar
+Mobilidade - sem fio, bateria integrada, 5 rodas
+Conectividade - NFC, espelhamento, Apple AirPlay 2, Apple HomeKit
+Fácil de operar – tela de toque, controle remoto
+Serviços de streaming integrados – serviços OTT</h2>
+  
+  <p>Design sem fio com possibilidades infinitas.
+Uma bateria embutida permite que você use a StanbyME sem fio, para que você possa colocá-la onde precisar. A bateria dura até 3 horas com uma única carga. O suficiente para um filme, um treino ou até mesmo uma sessão de estudo.</p>
+
+  <ul>
+    <li>Sistema de Som: Canal 10W 2.0 canais</li>
+    <li>Tela multitoque de 32 polegadas com duas opções de resolução</li>
+    <li>Equipado com 5 rodas discretas, fáceis de mover</li>
+    <li>Ângulos de visão totalmente ajustáveis, altura, rotação, rotação, inclinação</li>
+    <li>O sistema operacional Android suporta a Google Play Store</li>
+    <li>Transmita facilmente o compartilhamento de conteúdo via Wi-Fi ou HDMI</li>
+  </ul>
+
+  <p><strong>Ideal para:</strong> Para quem adora assitir filmes.</p>
+  <p><strong>Instalação:</strong> simples, é só ligar onde quiser.</p>
+
+  <p><strong>Inclui:</strong> 1x Suporte | Controle remoto | cabode de ligação 3 m |  extras</p>
+</div>
+
+<div>
+    <img src="./images/aval-nota.png" alt="avaliação" class="avaliação">
+</div>
+
+<!-- descrição -->
+ <div class="reviews-container">
+
+  <!-- Avaliação 1 -->
+  <div class="review">
+    <div class="review-header">
+      <div class="review-avatar">
+        <img src="Captura de tela 2025-11-05 202043.png" alt="" class="imagemdocumentario">
+      </div>
+      <div class="review-name">Gabriela Costa</div>
+    </div>
+    <div class="review-stars">★★★★★</div>
+    <div class="review-text">
+      Ótimo produto, fornecedor incrível! Eu definitivamente recomendo este fornecedor 5 
+    </div>
+    <img src="depo1.avif" alt="Cliente feliz com o produto">
+    <div class="review-date">16-09-25 8:36</div>
+  </div>
+
+  <!-- Avaliação 2 -->
+  <div class="review">
+    <div class="review-header">
+      <div class="review-avatar">
+         <img src="Captura de tela 2025-11-05 202541.png" alt="" class="imagemdocumentario">
+      </div>
+      <div class="review-name">Camila Andrade</div>
+    </div>
+    <div class="review-stars">★★★★★</div>
+    <div class="review-text">
+      Produto chegou antes do prazo e em perfeito estado. Qualidade excelente, super recomendo!
+    </div>
+    <img src="depoi.avif" alt="Produto recebido">
+    <div class="review-date">14-10-24 14:12</div>
+  </div>
+
+  <!-- Avaliação 3 -->
+  <div class="review">
+    <div class="review-header">
+      <div class="review-avatar">
+        <img src="Captura de tela 2025-11-05 203108.png" alt="" class="imagemdocumentario">
+      </div>
+      <div class="review-name">João Pereira</div>
+    </div>
+    <div class="review-stars">★★★★★</div>
+    <div class="review-text">
+      Muito satisfeito! Fácil de montar e funciona perfeitamente. Atendimento ao cliente excelente 
+    </div>
+    <img src="depoi2.avif" alt="Cliente mostrando o produto montado">
+    <div class="review-date">12-10-24 9:48</div>
+  </div>
+
+  <!-- Avaliação 4 -->
+  <div class="review">
+    <div class="review-header">
+      <div class="review-avatar">
+        <img src="Captura de tela 2025-11-05 203217.png" alt="" class="imagemdocumentario">
+      </div>
+      <div class="review-name">Larissa Gomes</div>
+    </div>
+    <div class="review-stars">★★★★★</div>
+    <div class="review-text">
+      Exatamente como na descrição! Muito bonito e de ótima qualidade. Voltarei a comprar com certeza ❤️
+    </div>
+    <img src="depoi3.avif" alt="Produto em uso">
+    <div class="review-date">28-10-24 20:27</div>
+  </div>
+
+</div>  
+
+
+<!-- links -->
+
+<div class="site-footer-links">
+  <div class="links-grid">
+    <div class="links-column" aria-labelledby="atendimento-title">
+      <h3 id="atendimento-title" class="links-title">ATENDIMENTO AO CLIENTE</h3>
+      <ul class="links-list">
+        <li><a href="#">Central de Ajuda</a></li>
+        <li><a href="#">Como Comprar</a></li>
+        <li><a href="#">Métodos de Pagamento</a></li>
+        <li><a href="#">Garantia</a></li>
+        <li><a href="#">Devolução e Reembolso</a></li>
+        <li><a href="#">Fale Conosco</a></li>
+        <li><a href="#">Ouvidoria</a></li>
+        <li><a href="#">Preferências de cookies</a></li>
+      </ul>
+    </div>
+
+    <div class="links-column" aria-labelledby="sobre-title">
+      <h3 id="sobre-title" class="links-title">SOBRE</h3>
+      <ul class="links-list">
+        <li><a href="#">Sobre Nós</a></li>
+        <li><a href="#">Políticas</a></li>
+        <li><a href="#">Política de Privacidade</a></li>
+        <li><a href="#">Programa de Afiliados</a></li>
+        <li><a href="#">Seja um Entregador</a></li>
+        <li><a href="#">Ofertas Relâmpago</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Imprensa</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- pagamento -->
+ <div>
+    <img src="Captura de tela 2025-11-05 204638.png" alt="">
+ </div>
+
+ <!-- siguir -->
+  <div class="site-footer-links">
+  <div class="links-grid">
+    <div class="links-column" aria-labelledby="atendimento-title">
+      <h3 id="atendimento-title" class="links-title">SIGA-NOS</h3>
+      <ul class="links-list">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Tik tok</a></li>
+        <li><a href="#">Twitter</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Linkedin</a></li>
+        <li><a href="#">Imprensa</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- roda pé -->
+ <div class="footer">
+  <p>© 2025 Todos os direitos reservados.</p>
+  <p class="regions">
+    País e região: Singapura | Indonésia | Taiwan | Tailândia | Malásia | Vietnã
+  </p>
+  <p class="countries">
+    Filipinas | Brasil | México | Colômbia | Chile
+  </p>
+</div>
+
+</body>
+<!-- escript do carrosel -->
+<script>
+    let index = 0;
+    function moveSlide(step) {
+      const slides = document.querySelectorAll(".carousel-item");
+      index = (index + step + slides.length) % slides.length;
+      document.getElementById("slide").style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    // Troca automática a cada 5s
+    setInterval(() => moveSlide(1), 5000);
+
+
+    // conograma do tempo
+  
+  // 1 hora e 59 minutos em segundos
+  let tempo = (1 * 60 * 60) + (59 * 60); 
+
+  const horasEl = document.getElementById("horas");
+  const minutosEl = document.getElementById("minutos");
+  const segundosEl = document.getElementById("segundos");
+
+  const contador = setInterval(() => {
+    if (tempo <= 0) {
+      clearInterval(contador);
+      return;
+    }
+
+    tempo--;
+
+    const horas = Math.floor(tempo / 3600);
+    const minutos = Math.floor((tempo % 3600) / 60);
+    const segundos = tempo % 60;
+
+    horasEl.textContent = horas.toString().padStart(2, "0");
+    minutosEl.textContent = minutos.toString().padStart(2, "0");
+    segundosEl.textContent = segundos.toString().padStart(2, "0");
+  }, 1000);
+
+
+</script>
+
+</html>
